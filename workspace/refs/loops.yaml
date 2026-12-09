@@ -1,0 +1,29 @@
+# 排程 loop 登記表（唯一真相源）。新增／改排程／退役任一 loop 都要同步這裡。
+# status：proposed（提案）／active（已在 Automations 打開）／paused／retired（保留紀錄）
+# kind：automation（/automation，每次全新對話）／schedule（/schedule，綁在某個對話）
+loops:
+  - id: weekly-review
+    kind: automation
+    schedule: "每週五 16:00 Asia/Taipei"
+    skill: weekly-review
+    project: null
+    goal: 一週進度、卡住事項、待裁決、過期 loop 的總整理
+    done_when: workspace/reviews/weekly-review-YYYY-MM-DD.md 產出
+    output: workspace/reviews/
+    human_gate: 只讀與新增檔案，不改其他檔、不對外
+    status: proposed
+    last_ok: null
+
+  - id: daily-inbox
+    kind: automation
+    schedule: "每天 08:30 Asia/Taipei"
+    skill: inbox-intake
+    project: null
+    goal: 把前一天丟進收件匣的檔案摘要、歸檔到專案
+    done_when: inbox/ 只剩 processed/
+    output: 各專案 daily/
+    human_gate: 對不到專案或有衝突的檔案留在 inbox，列給使用者
+    status: proposed
+    last_ok: null
+
+proposed: []   # 首次設定精靈記下、還沒做成 loop 的例行工作

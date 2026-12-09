@@ -1,0 +1,12 @@
+# 唯一的專案清單。其他檔案只連結到這裡，不重複登記。
+# status：active（進行中）／warm（暫緩，隨時可接）／archive（結束）
+# 排程不在這裡登記，以 refs/loops.yaml 的 project 欄為準。
+projects:
+  - id: example-project
+    title: 範例專案（設定完成後可刪除）
+    status: active
+    goal: 示範檔案怎麼寫：每週五交一份三段式週報
+    state_file: workspace/projects/example-project/current_state.md
+    sources: [example-notes]
+    created: 2026-01-01
+    tags: [example]

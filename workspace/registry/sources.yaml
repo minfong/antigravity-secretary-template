@@ -1,0 +1,12 @@
+# 資料來源登記：每個來源從哪來、多久更新、怎麼取得、餵給哪些專案。
+# 金鑰、帳密不要寫在這裡；外部服務用 Antigravity 的 MCP／外掛連線。
+# type：folder（本機資料夾）／web（網站）／mcp（已連線的服務，如 Gmail、雲端硬碟）／manual（人工丟進 inbox）
+sources:
+  - id: example-notes
+    name: 範例：每週會議筆記
+    type: manual
+    location: workspace/inbox/
+    refresh: weekly
+    used_by: [example-project]
+    how: 會後把筆記存成 .md 丟進收件匣，說「處理收件匣」
+    last_checked: 待補

@@ -1,0 +1,64 @@
+# Antigravity 秘書範本（antigravity-secretary-template）
+
+把 Google Antigravity 變成「專案秘書」的資料夾範本：專案清單、每個專案的進度快照、決策佇列、資料來源登記、收件匣，再加上會自己長出 skill 和排程 loop 的工作流程。
+
+- **免費版可用**：全部是 Markdown／YAML，不需要終端機、不需要安裝套件，Knowledge Work 介面就能跑。
+- **不綁平台**：規則寫在 `AGENTS.md`（Antigravity、Claude Code、Codex、Cursor 都讀），skill 用開放的 Agent Skills 格式（`SKILL.md`）。
+- **設計來源**：作者自用的秘書系統（Claude Code 版）拿掉所有私人內容後，改寫成 Antigravity 慣例，並參考 GitHub 上幾個 Antigravity 個人助理／第二大腦專案。對照見 [docs/research.md](docs/research.md)。
+
+## 下載後三步測試
+
+1. 下載：GitHub 頁面右上 **Code → Download ZIP**，解壓到一個專用資料夾（例如 `~/Documents/AI秘書`）。資料夾裡**不要放機敏資料**，agent 會讀整個資料夾。
+2. 打開：Antigravity App → 開新專案 → 選這個資料夾（Knowledge Work 或一般介面都可以）。
+3. 第一句話打：「**開始設定秘書**」。agent 會發現 `workspace/INDEX.md` 還有【】佔位文字，跑設定精靈問你幾個問題，填好後就能用。
+
+設定完之後常用的說法：
+
+| 你說 | 會發生什麼 | 對應 skill |
+|---|---|---|
+| 今天有什麼要做？／給我總覽 | 讀專案清單、各專案進度、決策佇列，整理成今日重點 | `secretary` |
+| 開新專案：××× | 建專案資料夾＋三個檔案，登記到清單 | `project-setup` |
+| 處理收件匣 | 把 `workspace/inbox/` 新丟進來的檔案摘要、分類、歸檔到專案 | `inbox-intake` |
+| 收尾 | 更新進度快照、寫當日紀錄、把待裁決的事放進決策佇列 | `wrap-up` |
+| 這件事我要裁決 | 寫成一張決策卡（選項、建議、反方），或結算已裁決的卡 | `decision-queue` |
+| 這件事每週都要做，幫我變成自動的 | 寫進 loop 登記表，產生 `/automation` 或 `/schedule` 指令 | `loop-builder` |
+| 剛剛那套做法存成 skill | 把這次對話裡可重用的步驟寫成新 skill（先給你審） | `skill-harvest` |
+| 週回顧 | 掃一週的紀錄、到期決策、loop 健康度 | `weekly-review` |
+
+也可以直接打 `/secretary`、`/wrap-up` 之類的斜線指令手動叫出 skill。
+
+## 資料夾結構
+
+```
+AGENTS.md                 ← 秘書的核心規矩（每輪都會讀）
+規矩.md                    ← 你自己的個人規則，自由改
+.agents/
+  rules/                  ← 拆檔規則（帶 trigger frontmatter）
+  skills/<名字>/SKILL.md  ← 8 個工作流程 skill
+workspace/
+  INDEX.md                ← 首頁：你是誰、目前重點（首次使用由精靈填）
+  registry/projects.yaml  ← 唯一的專案清單
+  registry/sources.yaml   ← 資料來源登記（哪裡來、多久更新、誰負責抓）
+  refs/loops.yaml         ← 所有排程 loop 的登記表
+  decision_queue.md       ← 等你裁決的事（上限 3 席）
+  inbox/                  ← 收件匣：把檔案丟這裡，說「處理收件匣」
+  reviews/                ← 週回顧等 loop 產出
+  projects/<id>/
+    current_state.md      ← 進度快照（目標／現況／下一步／卡住）
+    memory.md             ← 長期知識與已裁決事項
+    daily/YYYY-MM-DD.md   ← 當日紀錄
+  templates/              ← 上面各檔的空白模板
+docs/
+  research.md             ← GitHub 開源專案調查與對照
+  free-plan-notes.md      ← 免費版限制與注意事項
+```
+
+## 三個核心觀念
+
+1. **狀態寫在檔案，不寫在對話裡。** 對話會結束，`current_state.md` 不會。下一次開新對話，秘書讀檔就接得上。
+2. **一個事實只放一個地方。** 專案清單只在 `projects.yaml`、排程只在 `loops.yaml`、裁決只在 `decision_queue.md`。其他地方用連結，不複寫。
+3. **重複三次就變成 skill，固定時間做就變成 loop。** `skill-harvest` 和 `loop-builder` 就是用來做這件事，而且一律先給你看草稿、你核准才寫入。
+
+## 授權
+
+MIT。歡迎 fork 後改成自己的版本。
