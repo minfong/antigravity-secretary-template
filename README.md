@@ -8,8 +8,10 @@
 
 ## 下載後三步測試
 
+還沒安裝 Antigravity？先看 [Windows 安裝步驟](docs/windows-install.md)。
+
 1. 下載：GitHub 頁面右上 **Code → Download ZIP**，解壓到一個專用資料夾（例如 `~/Documents/AI秘書`）。資料夾裡**不要放機敏資料**，agent 會讀整個資料夾。公務電腦先問資訊單位能不能安裝。
-2. 打開：Antigravity App → 開新專案 → 選這個資料夾（Knowledge Work 或一般介面都可以）。到 Settings → General → Global Permissions 確認 Permission Preset 是 **Default**，不要選 Turbo。
+2. 打開：Antigravity App → 開新專案 → 選這個資料夾（Knowledge Work 或一般介面都可以）。在 Settings 找到 Permission Preset，Windows 選 **Request Review**；不要選 Turbo。
 3. 第一句話打：「**開始設定秘書**」。agent 會發現 `workspace/INDEX.md` 還有【】佔位文字，跑設定精靈問你幾個問題，填好後就能用。
 
 設定完之後常用的說法：
@@ -52,6 +54,7 @@ workspace/
 docs/
   research.md             ← GitHub 開源專案調查與對照
   free-plan-notes.md      ← 免費版限制與注意事項
+  windows-install.md      ← Windows 下載、設定、放進範本
   security-guide.md       ← 資安指南：資料分級、設定、公務規定、出事怎麼辦
   security-exercises/     ← 三題資安練習（虛構資料）
 ```

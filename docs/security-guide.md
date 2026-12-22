@@ -40,12 +40,12 @@ Agent 分不清「你交代的事」和「文件裡寫的字」。有人可以�
 
 ### Antigravity
 
-位置：**Settings → General → Global Permissions → Permission Preset**
+位置：**Settings → General → Global Permissions → Permission Preset**（官方設定頁另寫 Settings → Agent → Permissions，依版本不同）
 
 | 預設組合 | 重點 | 建議 |
 |---|---|---|
-| Default | 指令關在沙盒裡跑，出沙盒會問；連網和連接器會問 | **一般使用選這個** |
-| Request Review | 每個終端機指令都問；檔案只限這個資料夾；沒有沙盒 | 電腦不支援沙盒時選這個 |
+| Default | 指令關在沙盒裡跑，出沙盒會問；連網和連接器會問 | Mac，或確定沙盒可用的 Windows |
+| Request Review | 每個終端機指令都問；檔案只限這個資料夾；沒有沙盒 | **Windows 和初學者選這個** |
 | Auto | 出沙盒的指令改由系統自動判斷 | 初學者先不要 |
 | Turbo | 指令不受限、可讀寫整台電腦、連接器直接放行 | **不要用** |
 
@@ -57,7 +57,7 @@ Agent 分不清「你交代的事」和「文件裡寫的字」。有人可以�
 
 | 服務 | 2026-12 查到的情形 | 可以做的 |
 |---|---|---|
-| Antigravity（個人） | 條款：互動內容會用來改進產品，員工和承包商可能查看；請勿提交機密 | 到設定關閉；關閉後仍會為了提供服務而使用資料 |
+| Antigravity（個人） | 條款：互動內容會用來改進產品，員工和承包商可能查看；請勿提交機密 | Settings → Account → 關閉 Enable Telemetry；關閉後仍會為了提供服務而使用資料 |
 | Gemini（個人） | 部分對話由人工審閱，審閱過的最多保留三年 | 關閉 Gemini 的歷史紀錄設定；關閉後新對話仍會保留一段時間 |
 | ChatGPT（個人） | 可能用於訓練 | 設定 → Data Controls → 關閉「Improve the model for everyone」；或用臨時聊天（最多保留 30 天） |
 
@@ -88,7 +88,7 @@ Agent 分不清「你交代的事」和「文件裡寫的字」。有人可以�
 |---|---|
 | 環境隔離 | 不裝在存放機密或日常公務的電腦；只開專用資料夾 |
 | 外部帳號權限最小化 | 不交出個人帳密；連接器只給用得到的權限，用完就取消 |
-| 高風險操作人工審核 | 用 Default 或 Request Review；寄信、刪檔自己按 |
+| 高風險操作人工審核 | 用 Request Review；寄信、刪檔自己按 |
 | 第三方技能掃描 | 安裝前跑 `security-check` 的 B 段 |
 | 審閱並備份記憶檔 | 每月看一次 `memory.md`、`規矩.md`，並另存備份 |
 
