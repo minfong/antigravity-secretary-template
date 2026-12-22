@@ -40,15 +40,16 @@ Agent 分不清「你交代的事」和「文件裡寫的字」。有人可以�
 
 ### Antigravity
 
-位置：**Settings → General → Global Permissions → Permission Preset**（官方設定頁另寫 Settings → Agent → Permissions，依版本不同）
+位置：**Settings → Permissions → Permission Preset**（找不到就在 Settings 搜尋 permission；舊版在 General → Global Permissions）
 
 | 預設組合 | 重點 | 建議 |
 |---|---|---|
-| Default | 指令關在沙盒裡跑，出沙盒會問；連網和連接器會問 | Mac，或確定沙盒可用的 Windows |
-| Request Review | 每個終端機指令都問；檔案只限這個資料夾；沒有沙盒 | **Windows 和初學者選這個** |
+| Request Review（官方預設） | 檔案只限這個資料夾；讀新網站和用連接器會問；有沙盒時指令在沙盒裡跑、出沙盒會問，沒有沙盒時每個指令都問 | **選這個** |
 | Auto | 出沙盒的指令改由系統自動判斷 | 初學者先不要 |
 | Turbo | 指令不受限、可讀寫整台電腦、連接器直接放行 | **不要用** |
 
+- 2.39 版起，舊的 Default 已併入 Request Review。
+- 讀新網站會停下來等你按允許。離開電腦前，先看過前幾個詢問；只允許認得的網域。
 - 沙盒在 Windows 需要 Windows 11 24H2 加 2026 年 8 月更新；不支援的電腦（例如 Windows 10）沙盒設定**不會生效**。即使有沙盒，Windows 上使用者資料夾以外的檔案仍可能讀得到。
 - 規則衝突時，順序是**拒絕 > 詢問 > 允許**。
 - 跳出核准視窗時看三件事：**動作是什麼、碰哪個檔案、連到哪個網址**。看不懂就拒絕，再請它用白話解釋。
