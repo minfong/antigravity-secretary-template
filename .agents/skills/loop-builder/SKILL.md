@@ -16,7 +16,7 @@ Antigravity 有兩種排程（依官方文件 2026-12）：
 ## 步驟
 
 1. **先判斷值不值得**：這件事有沒有明確的「做完＝」？結果誰看？做錯會怎樣？說不出來就先不要排程。
-2. **寫成 skill**：loop 每次都是新對話，所以步驟必須完整寫在一個 skill 裡（沒有就先用 `skill-harvest` 建）。skill 只能動這個資料夾內的檔案，不可做需要核准的動作（寄信、刪檔）。
+2. **寫成 skill**：loop 每次都是新對話，所以步驟必須完整寫在一個 skill 裡（沒有就先用 `skill-harvest` 建）。skill 只能動這個資料夾內的檔案，不可做需要核准的動作（寄信、刪檔）。無人看著的 loop 不要同時「讀外來內容」和「能對外傳送」。
 3. **登記** `workspace/refs/loops.yaml`（照檔內格式）：`id`、`schedule`、`skill`、`goal`、`done_when`、`output`、`human_gate`、`status: proposed`。
 4. **產生指令給使用者貼上**，例如：
    ```

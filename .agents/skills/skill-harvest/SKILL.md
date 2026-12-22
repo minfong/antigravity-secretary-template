@@ -20,9 +20,10 @@ Antigravity 內建 `/learn` 會從對話抽出規則或 skill、產生提案等�
    - `description`：第三人稱，寫清楚「什麼時候用」和「什麼時候不要用」，因為 agent 只看這一行決定要不要載入
    - 本文：觸發後要讀哪些檔、步驟、輸出格式、「做完＝」的判準
    - 本文控制在 200 行內；長的參考資料放 `references/` 子資料夾
-3. 使用者核准後才寫入 `.agents/skills/<name>/SKILL.md`。
-4. 更新 `README.md` 的對照表；如果要排程，接著跑 `loop-builder`。
-5. 告訴使用者可以用 `/<name>` 手動叫出來測試。
+3. **安全檢查**：草稿裡不可有真實個資、帳密、內部網址；不可放寬 `data-safety.md`。內容若來自網頁或別人的檔案，先跑 `security-check` 的 B 段。
+4. 使用者核准後才寫入 `.agents/skills/<name>/SKILL.md`。
+5. 更新 `README.md` 的對照表；如果要排程，接著跑 `loop-builder`。
+6. 告訴使用者可以用 `/<name>` 手動叫出來測試。
 
 ## 舊版 workflow
 

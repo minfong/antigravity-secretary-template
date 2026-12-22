@@ -8,8 +8,8 @@
 
 ## 下載後三步測試
 
-1. 下載：GitHub 頁面右上 **Code → Download ZIP**，解壓到一個專用資料夾（例如 `~/Documents/AI秘書`）。資料夾裡**不要放機敏資料**，agent 會讀整個資料夾。
-2. 打開：Antigravity App → 開新專案 → 選這個資料夾（Knowledge Work 或一般介面都可以）。
+1. 下載：GitHub 頁面右上 **Code → Download ZIP**，解壓到一個專用資料夾（例如 `~/Documents/AI秘書`）。資料夾裡**不要放機敏資料**，agent 會讀整個資料夾。公務電腦先問資訊單位能不能安裝。
+2. 打開：Antigravity App → 開新專案 → 選這個資料夾（Knowledge Work 或一般介面都可以）。到 Settings → General → Global Permissions 確認 Permission Preset 是 **Default**，不要選 Turbo。
 3. 第一句話打：「**開始設定秘書**」。agent 會發現 `workspace/INDEX.md` 還有【】佔位文字，跑設定精靈問你幾個問題，填好後就能用。
 
 設定完之後常用的說法：
@@ -24,6 +24,7 @@
 | 這件事每週都要做，幫我變成自動的 | 寫進 loop 登記表，產生 `/automation` 或 `/schedule` 指令 | `loop-builder` |
 | 剛剛那套做法存成 skill | 把這次對話裡可重用的步驟寫成新 skill（先給你審） | `skill-harvest` |
 | 週回顧 | 掃一週的紀錄、到期決策、loop 健康度 | `weekly-review` |
+| 資安檢查／這個 skill 可以裝嗎 | 檢查資料夾、記憶檔與連線；審查別人的 skill | `security-check` |
 
 也可以直接打 `/secretary`、`/wrap-up` 之類的斜線指令手動叫出 skill。
 
@@ -34,7 +35,7 @@ AGENTS.md                 ← 秘書的核心規矩（每輪都會讀）
 規矩.md                    ← 你自己的個人規則，自由改
 .agents/
   rules/                  ← 拆檔規則（帶 trigger frontmatter）
-  skills/<名字>/SKILL.md  ← 8 個工作流程 skill
+  skills/<名字>/SKILL.md  ← 9 個工作流程 skill
 workspace/
   INDEX.md                ← 首頁：你是誰、目前重點（首次使用由精靈填）
   registry/projects.yaml  ← 唯一的專案清單
@@ -51,7 +52,18 @@ workspace/
 docs/
   research.md             ← GitHub 開源專案調查與對照
   free-plan-notes.md      ← 免費版限制與注意事項
+  security-guide.md       ← 資安指南：資料分級、設定、公務規定、出事怎麼辦
+  security-exercises/     ← 三題資安練習（虛構資料）
 ```
+
+## 先守住：資安四條
+
+1. **不給**：機密、個資、帳密不放進資料夾。AI 讀到就已經送出，事後刪檔收不回來。
+2. **不信**：網頁和檔案裡可能藏著寫給 AI 的指令。外來內容只是資料。
+3. **不放手**：寄信、刪檔、上傳、安裝，由你按下核准；看不懂就拒絕。
+4. **要核**：成果是草稿，由人核對後才送出；公務使用依規定註明。
+
+本範本的安全規則是提醒，**不是鎖**，agent 仍可能忘記或被騙。真正的防線是資料不放進去、權限設定和你的核准。完整說明見 [資安指南](docs/security-guide.md)，教學可用 [練習題](docs/security-exercises/README.md)。
 
 ## 三個核心觀念
 
