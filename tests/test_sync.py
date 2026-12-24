@@ -175,6 +175,12 @@ class TwoDevices(unittest.TestCase):
         self.assertEqual(run(self.b, "hook", "stop", "claude"), "")
         self.assertEqual(git(self.b, "rev-parse", "HEAD"), before)
 
+    def test_push_address_is_checked_too(self):
+        # 連不到的網址無法確認是私人，所以不能上傳
+        git(self.a, "remote", "set-url", "--push", "origin", "https://127.0.0.1:9/me/notes.git")
+        run(self.a, "note", "x")
+        self.assertIn("無法確認", run(self.a, "sync", ok=False))
+
     def test_second_zip_copy_is_refused(self):
         c = self.tmp / "c"
         shutil.copytree(self.a, c, ignore=shutil.ignore_patterns(".git"))

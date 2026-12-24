@@ -178,6 +178,12 @@ def web_url(remote):
     return f"https://{host}/{path}"
 
 
+def ensure_origin_private():
+    """檢查實際會上傳到的每個位置（push 網址可以和下載網址不同）。"""
+    for remote in git_text("remote", "get-url", "--push", "--all", "origin").splitlines():
+        ensure_private(remote)
+
+
 def ensure_private(remote):
     """不登入也讀得到就是公開。無法確認時也不上傳。"""
     url = web_url(remote)
@@ -306,7 +312,6 @@ def sync(config, interactive=False):
     with Lock():
         check_ready(config)
         warnings = commit_local(config)
-        remote = git_text("remote", "get-url", "origin")
         for _ in range(PUSH_ATTEMPTS):
             try:
                 git("fetch", "-q", "origin", interactive=interactive)
@@ -316,7 +321,7 @@ def sync(config, interactive=False):
             upstream = f"origin/{config['branch']}"
             if has_ref(upstream) and git_text("rev-parse", upstream) == git_text("rev-parse", "HEAD"):
                 return warnings
-            ensure_private(remote)
+            ensure_origin_private()
             push = git("push", "-q", "origin", f"HEAD:refs/heads/{config['branch']}",
                        check=False, interactive=interactive)
             if push.returncode == 0:
@@ -436,7 +441,7 @@ def cmd_setup(args):
         git("remote", "set-url" if known else "add", "origin", args.remote)
     if git("remote", "get-url", "origin", check=False).returncode:
         raise SyncError("請加上 --remote 和你的私人 repo 網址。")
-    ensure_private(git_text("remote", "get-url", "origin"))
+    ensure_origin_private()
 
     branch = git_text("symbolic-ref", "--short", "-q", "HEAD", check=False)
     if not branch:
