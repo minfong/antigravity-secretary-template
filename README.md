@@ -14,6 +14,8 @@
 2. 打開：Antigravity App → 開新專案 → 選這個資料夾（Knowledge Work 或一般介面都可以）。在 Settings 找到 Permission Preset，Windows 選 **Request Review**；不要選 Turbo。
 3. 第一句話打：「**開始設定秘書**」。agent 會發現 `workspace/INDEX.md` 還有【】佔位文字，跑設定精靈問你幾個問題，填好後就能用。
 
+想在兩台以上的電腦使用、進度保持一致？看 [跨裝置同步](docs/device-sync.md)（選用，需要 Git 和 Python）。
+
 設定完之後常用的說法：
 
 | 你說 | 會發生什麼 | 對應 skill |
@@ -27,6 +29,7 @@
 | 剛剛那套做法存成 skill | 把這次對話裡可重用的步驟寫成新 skill（先給你審） | `skill-harvest` |
 | 週回顧 | 掃一週的紀錄、到期決策、loop 健康度 | `weekly-review` |
 | 資安檢查／這個 skill 可以裝嗎 | 檢查資料夾、記憶檔與連線；審查別人的 skill | `security-check` |
+| 設定跨裝置同步／整合兩邊的版本 | 啟用同步、加第二台裝置、處理兩邊都改過的檔案 | `device-sync` |
 
 也可以直接打 `/secretary`、`/wrap-up` 之類的斜線指令手動叫出 skill。
 
@@ -37,7 +40,7 @@ AGENTS.md                 ← 秘書的核心規矩（每輪都會讀）
 規矩.md                    ← 你自己的個人規則，自由改
 .agents/
   rules/                  ← 拆檔規則（帶 trigger frontmatter）
-  skills/<名字>/SKILL.md  ← 9 個工作流程 skill
+  skills/<名字>/SKILL.md  ← 10 個工作流程 skill
 workspace/
   INDEX.md                ← 首頁：你是誰、目前重點（首次使用由精靈填）
   registry/projects.yaml  ← 唯一的專案清單
@@ -51,10 +54,16 @@ workspace/
     memory.md             ← 長期知識與已裁決事項
     daily/YYYY-MM-DD.md   ← 當日紀錄
   templates/              ← 上面各檔的空白模板
+  events/                 ← 啟用同步後才有：每台裝置一個進度事件檔
+  conflicts/              ← 兩台都改過同一檔時，暫存另一個版本
+tools/
+  sync.py                 ← 跨裝置同步（選用）
+  hooks/                  ← 啟用同步時才安裝的自動觸發設定
 docs/
   research.md             ← GitHub 開源專案調查與對照
   free-plan-notes.md      ← 免費版限制與注意事項
   windows-install.md      ← Windows 下載、設定、放進範本
+  device-sync.md          ← 跨裝置同步：設定、換電腦、出錯怎麼辦
   security-guide.md       ← 資安指南：資料分級、設定、公務規定、出事怎麼辦
   security-exercises/     ← 三題資安練習（虛構資料）
 ```

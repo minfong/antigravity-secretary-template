@@ -13,6 +13,9 @@ description: 收尾。使用者說「收尾／今天先這樣／結束前整理�
 5. **專案狀態變了**（完成、暫緩）→ 改 `projects.yaml` 的 `status`。
 6. **可重用的做法**：這次有一套步驟做得很順、或使用者糾正了你同一件事兩次 → 建議跑 `skill-harvest`（不要自己直接寫）。
 
+7. **接續卡**（`.agents/hooks.json` 存在才做）：每個專案跑一次
+   `python3 tools/sync.py handoff "做到哪" --project <id> --next "下一步" --blocked "卡點"`（Windows 用 `py -3`）。這一步只寫本機，回覆結束後自動上傳。
+
 回覆使用者，每個專案四行：
 
 ```

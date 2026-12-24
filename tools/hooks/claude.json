@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && { py -3 tools/sync.py hook start claude 2>/dev/null || python3 tools/sync.py hook start claude; }", "timeout": 120 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && { py -3 tools/sync.py hook stop claude 2>/dev/null || python3 tools/sync.py hook stop claude; }", "timeout": 120 }
+        ]
+      }
+    ]
+  }
+}
