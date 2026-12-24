@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# 只追加的檔案：兩台裝置都寫時，兩邊的行都保留
+workspace/events/*.jsonl merge=union
+workspace/projects/*/daily/*.md merge=union

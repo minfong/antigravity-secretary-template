@@ -1,0 +1,10 @@
+{
+  "device-sync": {
+    "SessionStart": [
+      { "type": "command", "command": "py -3 tools/sync.py hook start antigravity || python3 tools/sync.py hook start antigravity", "timeout": 120 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "py -3 tools/sync.py hook stop antigravity || python3 tools/sync.py hook stop antigravity", "timeout": 120 }
+    ]
+  }
+}

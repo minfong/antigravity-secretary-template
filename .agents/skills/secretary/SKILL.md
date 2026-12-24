@@ -29,7 +29,8 @@ description: 秘書總覽與首次設定。使用者問「今天要做什麼／�
 2. 逐一讀這些專案的 `current_state.md`。`as_of` 超過 14 天的標「⚠ 過時」。
 3. 讀 `workspace/decision_queue.md`，列出等裁決的席位與等了幾天。
 4. 看 `workspace/inbox/` 有沒有未處理檔案（不含 `processed/`）。
-5. 看 `workspace/refs/loops.yaml`，列出 `last_ok` 超過預期週期兩倍的 loop。
+5. 已啟用跨裝置同步時，跑 `python3 tools/sync.py status`（Windows 用 `py -3`），列出未完成任務和等待整合的檔案。
+6. 看 `workspace/refs/loops.yaml`，列出 `last_ok` 超過預期週期兩倍的 loop。
 
 輸出格式（精簡）：
 
