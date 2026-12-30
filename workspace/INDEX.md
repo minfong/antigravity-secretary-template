@@ -11,6 +11,7 @@
 - 【設定後由秘書填入：≤3 件】
 
 ## 入口
+- 任務卡（選用）：[tasks/](tasks/)；格式見 [任務控制台](../docs/task-control.md)
 - 專案清單：[registry/projects.yaml](registry/projects.yaml)
 - 決策佇列：[decision_queue.md](decision_queue.md)
 - 資料來源：[registry/sources.yaml](registry/sources.yaml)

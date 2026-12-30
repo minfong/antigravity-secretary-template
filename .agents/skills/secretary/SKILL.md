@@ -30,7 +30,8 @@ description: 秘書總覽與首次設定。使用者問「今天要做什麼／�
 3. 讀 `workspace/decision_queue.md`，列出等裁決的席位與等了幾天。
 4. 看 `workspace/inbox/` 有沒有未處理檔案（不含 `processed/`）。
 5. 已啟用跨裝置同步時，跑 `python3 tools/sync.py status`（Windows 用 `py -3`），列出未完成任務和等待整合的檔案。
-6. 看 `workspace/refs/loops.yaml`，列出 `last_ok` 超過預期週期兩倍的 loop。
+6. 看 `workspace/refs/loops.yaml`，列出 `last_ok` 超過預期週期兩倍的 loop；排程成功不代表資料新鮮，確認實際來源期間及輸出／下游讀回。
+7. 若有 `workspace/tasks/*.json`，只看 active 專案的任務卡；先去重、列主責、卡點及尚未驗收的階梯、品質未達標與部署狀態。專案優先序由依賴、影響和期限決定；不要重派正在做的工作。
 
 輸出格式（精簡）：
 
@@ -40,6 +41,7 @@ description: 秘書總覽與首次設定。使用者問「今天要做什麼／�
 等你裁決：N 席（最久 X 天）
 收件匣：N 個新檔
 過時專案／異常 loop：…
+待驗收任務：…（交付版本／卡點／下一步；沒有則略）
 ```
 
 不要把每個專案全文貼出來；使用者要細節再展開。

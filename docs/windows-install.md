@@ -27,9 +27,10 @@ Request Review 是官方預設：讀新網站、碰專案以外的檔案都會�
 
 ## 三、放進秘書範本
 
-1. 在 ZIP 上按右鍵 →「解壓縮全部」，放到短一點的路徑，例如 `C:\AI秘書`。避開 OneDrive 正在同步的資料夾。
+1. 從 GitHub 的 `main` 分支按 Code → Download ZIP（尚未合併 PR 的測試版需選 PR 的分支），基本使用不需 Git 或 Python。在 ZIP 上按右鍵 →「解壓縮全部」，放到短一點的路徑，例如 `C:\AI秘書`。避開 OneDrive 正在同步的資料夾。
 2. 首頁訊息框下方的專案選單 → **New Project** → **Add Folder** → 選看得見 `AGENTS.md` 的那一層 → **Create**。如果問 Local 或 New worktree，選 Local。
 3. 輸入「開始設定秘書」。設定精靈也會用掉免費額度。
+4. 做 [五分鐘的虛構資料練習](task-control.md)，再開新對話確認能讀回進度。先不要安裝同步或啟用排程。
 
 ## 卡住時
 
