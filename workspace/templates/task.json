@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "task_id": "replace-me",
+  "project_id": "example-project",
+  "owner": "待指定",
+  "goal": "待補",
+  "deliverable": "待補",
+  "state": "planned",
+  "mode": "one_off",
+  "revision": null,
+  "acceptance": [
+    {"criterion": "待補", "result": "pending", "detail": null}
+  ],
+  "verification_stage": "none",
+  "independent_review_required": false,
+  "evidence": [],
+  "source_policy": "not_required",
+  "sources": [],
+  "quality": "not_evaluated",
+  "deployment": "not_deployed",
+  "next_step": "待補",
+  "blocked_reason": null
+}

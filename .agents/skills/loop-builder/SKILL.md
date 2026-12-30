@@ -20,13 +20,13 @@ Antigravity 有兩種排程（依官方文件 2026-12）：
 3. **登記** `workspace/refs/loops.yaml`（照檔內格式）：`id`、`schedule`、`skill`、`goal`、`done_when`、`output`、`human_gate`、`status: proposed`。
 4. **產生指令給使用者貼上**，例如：
    ```
-   /automation 每週五下午 4 點（Asia/Taipei），用 weekly-review skill 做本週回顧，結果寫到 workspace/projects/<id>/daily/
+   /automation 每週五下午 4 點（Asia/Taipei），用 weekly-review skill 做本週回顧，結果寫到 workspace/reviews/
    ```
    一次性或對話內的：`/schedule 30 分鐘後，檢查 workspace/inbox/ 有沒有新檔案並處理`
-5. 提醒使用者：到 Automations 分頁先按 **Run Now** 測一次，看結果正確再打開。測通後把 `status` 改成 `active`。
-6. **健康檢查**：每個 loop 跑完要在輸出檔或 `loops.yaml` 的 `last_ok` 留日期。`secretary` 總覽會列出超過兩個週期沒更新的 loop。
+5. 提醒使用者：到 Automations 分頁先按 **Run Now** 測一次，確認內容、日期、來源及權限正確；使用者核准打開後，才把 `status` 改成 `active`。Run Now 是試跑，不能取代自然執行證據。
+6. **健康檢查**：每個 loop 成功並核對完整輸出後才更新 `last_ok`；另外記實際資料日期、查核時點、是否為自然執行、版本和下游讀回（若需要）。無法驗證則寫明卡點，不得用空輸出、重播或舊資料當成功。`secretary` 總覽會列出超過兩個週期沒更新的 loop。
 7. **退役**：不再需要的 loop，先在 Automations 分頁關掉，再把 `status` 改 `retired`（保留紀錄不刪）。
 
 ## 免費版注意
 
-免費方案有每週額度上限。loop 預設用較省額度的模型、頻率能低就低（每天 1 次通常就夠），避免把額度耗在排程上。
+免費方案有每週額度上限。loop 先用固定規則和既有工具，不需要模型就不用；需要模型時選較省額度且能過驗收的版本、頻率能低就低（每天 1 次通常就夠），避免把額度耗在排程上。

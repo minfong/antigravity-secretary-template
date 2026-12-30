@@ -8,9 +8,9 @@ loops:
     skill: weekly-review
     project: null
     goal: 一週進度、卡住事項、待裁決、過期 loop 的總整理
-    done_when: workspace/reviews/weekly-review-YYYY-MM-DD.md 產出
+    done_when: 本期週回顧產出並重新讀回，資料期間與缺件已核對
     output: workspace/reviews/
-    human_gate: 只讀與新增檔案，不改其他檔、不對外
+    human_gate: 只讀與新增檔案；驗收後只更新該 loop 的 last_ok，不對外
     status: proposed
     last_ok: null
 
@@ -19,10 +19,10 @@ loops:
     schedule: "每天 08:30 Asia/Taipei"
     skill: inbox-intake
     project: null
-    goal: 把前一天丟進收件匣的檔案摘要、歸檔到專案
-    done_when: inbox/ 只剩 processed/
-    output: 各專案 daily/
-    human_gate: 對不到專案或有衝突的檔案留在 inbox，列給使用者
+    goal: 預覽前一天收件匣的合規資料及歸類建議
+    done_when: workspace/reviews/inbox-review-YYYY-MM-DD.md 產出並讀回（無新資料亦明記）
+    output: workspace/reviews/
+    human_gate: 無人值守不搬移、不覆寫；使用者核准後才互動歸檔
     status: proposed
     last_ok: null
 
